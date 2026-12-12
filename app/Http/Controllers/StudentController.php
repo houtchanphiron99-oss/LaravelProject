@@ -27,4 +27,21 @@ class StudentController extends Controller
         return redirect('/student_information')
             ->with('success', 'Student registered successfully!');
     }
+
+    public function destroy($id)
+    {
+        $student = Student::findOrFail($id);
+
+        $student->delete();
+
+        return redirect('/student_information')
+            ->with('success', 'Student deleted successfully!');
+    }
+
+    public function edit($id)
+    {
+        $student = Student::findOrFail($id);
+
+        return view('student_edit', compact('student'));
+    }
 }
